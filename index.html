@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Imposter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Das Partyspiel für eine Runde und ein einziges iPhone.">
+<meta name="theme-color" content="#0f1a17">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Imposter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M5 19l7-7 7 7"/></symbol>
+</svg>
+
+<main id="setup" class="screen" hidden>
+  <div class="scroll">
+    <header class="top">
+      <h1 class="title" tabindex="-1">Imposter</h1>
+      <button class="link" id="open-rules">Regeln</button>
+    </header>
+
+    <section>
+      <div class="head"><h2>Wer spielt mit?</h2><span id="player-count" class="muted"></span></div>
+      <form id="add-form" class="add" autocomplete="off">
+        <input id="add-name" type="text" maxlength="24" placeholder="Name hinzufügen" aria-label="Name hinzufügen"
+               autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <button class="square" aria-label="Hinzufügen"><svg><use href="#i-plus"/></svg></button>
+      </form>
+      <p id="add-error" class="note" role="alert"></p>
+      <ul id="players" class="players"></ul>
+    </section>
+
+    <section class="line">
+      <div><h2>Imposter</h2><p id="imposter-max" class="muted"></p></div>
+      <div class="stepper">
+        <button class="square" id="fewer" aria-label="Weniger Imposter"><svg><use href="#i-minus"/></svg></button>
+        <output id="imposter-count" aria-live="polite"></output>
+        <button class="square" id="more" aria-label="Mehr Imposter"><svg><use href="#i-plus"/></svg></button>
+      </div>
+    </section>
+
+    <button class="line row" id="open-categories">
+      <span><strong>Kategorien</strong><span id="category-summary" class="muted"></span></span>
+      <svg><use href="#i-right"/></svg>
+    </button>
+  </div>
+  <footer>
+    <p id="start-problem" class="note" role="status"></p>
+    <button class="main" id="start">Runde starten</button>
+  </footer>
+</main>
+
+<main id="categories" class="screen" hidden>
+  <div class="scroll">
+    <header class="top">
+      <h1 tabindex="-1">Kategorien</h1>
+      <span class="pair"><button class="link" id="all">Alle</button><button class="link" id="none">Keine</button></span>
+    </header>
+    <div id="category-list" class="grid"></div>
+    <section class="line">
+      <div><h2>Verlauf</h2><p id="history-info" class="muted"></p></div>
+      <button class="link" id="reset-history">Zurücksetzen</button>
+    </section>
+  </div>
+  <footer>
+    <p id="category-problem" class="note" role="status"></p>
+    <button class="main" id="categories-done">Fertig</button>
+  </footer>
+</main>
+
+<main id="rules" class="screen" hidden>
+  <div class="scroll">
+    <header class="top"><h1 tabindex="-1">Regeln</h1></header>
+    <ol class="rules">
+      <li>Alle bekommen dasselbe geheime Wort. Nur die Imposter bekommen ein Hilfswort, das grob in die Richtung führt.</li>
+      <li>Reihum nennt jeder einen kurzen Hinweis, am besten ein einzelnes Wort. Zu deutlich hilft dem Imposter, zu vage macht verdächtig.</li>
+      <li>Nach etwa zwei Runden diskutiert ihr. Dann zeigen alle gleichzeitig auf eine Person.</li>
+      <li>Imposter erwischt? Er darf das Wort noch einmal raten. Rät er richtig, gewinnt er doch. Sonst gewinnt die Gruppe.</li>
+      <li>Trifft es jemand Unschuldigen, gewinnen die Imposter.</li>
+    </ol>
+    <p class="muted">Gibt es mehrere Imposter, haben alle dasselbe Hilfswort. Sie wissen nicht voneinander.</p>
+  </div>
+  <footer><button class="main" id="rules-done">Verstanden</button></footer>
+</main>
+
+<main id="reveal" class="screen game" hidden>
+  <header class="bar"><span id="progress" class="muted"></span><button class="icon quit" aria-label="Runde beenden"><svg><use href="#i-close"/></svg></button></header>
+  <div class="who">
+    <p class="muted">Jetzt ist dran</p>
+    <h1 id="who-name" class="big" tabindex="-1"></h1>
+  </div>
+  <div id="card" class="card">
+    <div class="secret" id="secret" aria-hidden="true">
+      <div class="secret-inner">
+        <p id="secret-label"></p>
+        <p id="secret-word" class="big"></p>
+        <p id="secret-note"></p>
+      </div>
+    </div>
+    <p class="base">Pass auf, dass niemand mitliest.</p>
+    <div class="slider" id="slider" aria-hidden="true">
+      <div class="cover"><span>Nur für dich</span></div>
+      <div class="grip"><svg><use href="#i-up"/></svg>Nach oben ziehen</div>
+    </div>
+  </div>
+  <button class="hold" id="hold">Oder hier gedrückt halten</button>
+  <p id="spoken" class="sr" aria-live="assertive"></p>
+  <footer><button class="main" id="next"></button></footer>
+</main>
+
+<main id="play" class="screen game" hidden>
+  <header class="bar"><span></span><button class="icon quit" aria-label="Runde beenden"><svg><use href="#i-close"/></svg></button></header>
+  <div class="center">
+    <p class="muted">Es beginnt</p>
+    <h1 id="starter" class="big" tabindex="-1"></h1>
+    <p class="hint">Reihum nennt jeder einen Hinweis. Nach etwa zwei Runden diskutiert ihr und zeigt gleichzeitig auf eine Person.</p>
+  </div>
+  <footer><button class="main" id="unmask-button">Auflösen</button></footer>
+</main>
+
+<main id="unmask" class="screen game" hidden>
+  <div class="center">
+    <p class="muted" id="unmask-label"></p>
+    <h1 id="unmask-names" class="big" tabindex="-1"></h1>
+    <p class="hint" id="unmask-hint"></p>
+  </div>
+  <footer><button class="main" id="show-word">Wort zeigen</button></footer>
+</main>
+
+<main id="word" class="screen game" hidden>
+  <div class="center">
+    <p class="muted">Das Wort war</p>
+    <h1 id="final-word" class="big accent" tabindex="-1"></h1>
+    <p class="hint">Hilfswort: <span id="final-hint"></span></p>
+  </div>
+  <footer>
+    <button class="second" id="to-setup">Spieler &amp; Einstellungen</button>
+    <button class="main" id="again">Nächste Runde</button>
+  </footer>
+</main>
+
+<main id="failed" class="screen game" hidden>
+  <div class="center">
+    <h1 tabindex="-1">Die Wörter fehlen</h1>
+    <p class="hint">Beim ersten Öffnen braucht die App Internet. Danach läuft sie auch ohne.</p>
+  </div>
+  <footer><button class="main" id="retry">Nochmal laden</button></footer>
+</main>
+
+<dialog id="confirm">
+  <p id="confirm-text"></p>
+  <form method="dialog"><button class="second" value="no">Zurück</button><button class="main" value="yes" id="confirm-yes"></button></form>
+</dialog>
+</body>
+</html>
