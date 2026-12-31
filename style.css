@@ -76,8 +76,9 @@ footer { padding: 12px var(--side) max(16px, env(safe-area-inset-bottom)); displ
 
 /* Kategorien */
 .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
-.grid .toggle { min-height: 50px; gap: 10px; border-bottom: 1px solid var(--edge); border-radius: 0; }
+.grid .toggle { min-height: 60px; padding: 8px 0; gap: 10px; border-bottom: 1px solid var(--edge); border-radius: 0; }
 .grid .toggle span { font: 500 15.5px/1.2 -apple-system, system-ui, sans-serif; overflow-wrap: normal; }
+.grid small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
 
 .rules { padding: 0; list-style: none; counter-reset: r; }
 .rules li { counter-increment: r; display: flex; gap: 16px; margin-bottom: 20px; }

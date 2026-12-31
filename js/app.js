@@ -142,11 +142,16 @@ function setOff(off) {
 
 function renderCategories() {
   const off = new Set(settings.off);
-  $("category-list").replaceChildren(...categories.map((c, i) =>
-    toggleButton(c.name, !off.has(c.id), () => {
+  $("category-list").replaceChildren(...categories.map((c, i) => {
+    const button = toggleButton(c.name, !off.has(c.id), () => {
       setOff(off.has(c.id) ? settings.off.filter((id) => id !== c.id) : [...settings.off, c.id]);
       $("category-list").children[i].focus({ preventScroll: true });
-    })));
+    });
+    const count = document.createElement("small");
+    count.textContent = ` ${fmt(c.pairs.length)} Wörter`; // Leerzeichen trennt beim Vorlesen
+    button.querySelector("span").append(count);
+    return button;
+  }));
   $("category-problem").textContent = activeCategories().length ? "" : "Wähle mindestens eine Kategorie.";
   const used = new Set(history.played);
   const all = categories.flatMap((c) => c.pairs);
