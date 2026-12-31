@@ -214,6 +214,7 @@ function renderRound() {
   } else if (round.phase === "reveal") {
     seen = false;
     const s = L.secretFor(round, round.current);
+    $("secret").classList.toggle("imposter", L.isImposter(round, round.current));
     $("secret-label").textContent = s.label;
     $("secret-word").textContent = s.word;
     $("secret-note").textContent = s.note;

@@ -21,6 +21,6 @@ Sie entscheiden, ob das Spiel Spaß macht. **Wer Kategorie und Hilfswort kennt, 
 - Die Seite lädt sich nie selbst neu. Ein Update gilt ab dem nächsten Öffnen, damit keine Runde abbricht. Das Format von `imposter.round` im localStorage muss deshalb mit der Vorversion verträglich bleiben, sonst verwirft `restoreRound` die laufende Runde.
 - Verlauf und Kategorieauswahl hängen am Wort und an der Kategorie-ID. Gespeichert sind die *abgewählten* Kategorien, damit neue automatisch aktiv sind.
 - Die Karte ist absichtlich ein Schieber mit Fenster und Griff unten: So bleibt der Finger unter dem Wort, und die Hand verdeckt es nie. Der Weg in `js/card.js` hängt an den Maßen von `.card` in `style.css`.
-- Karte für Imposter und andere muss gleich aussehen (Aufbau, Farbe, Helligkeit). Keine Kategorie anzeigen.
+- Das Wort auf der Karte ist für Imposter rot (`--imposter`) und für alle anderen blau (`--crew`), so vom Nutzer gewünscht (weicht vom ursprünglichen Auftrag ab). Beide Farben sind etwa gleich hell. Aufbau und alles andere müssen gleich bleiben. Keine Kategorie anzeigen.
 - `card.close()` muss vor jedem Austausch des Wortes laufen, sonst blitzt beim Zurückfallen das nächste Wort auf.
 - Bewusst nicht gebaut: Online-Modus, Konten, Punkte, Timer, Abstimmung, Sounds, Werbung, weitere Sprachen, eigene Wörter.

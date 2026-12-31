@@ -6,6 +6,7 @@
 :root {
   --bg: #0f1a17; --raised: #1a2823; --edge: #30433c;
   --text: #eff4ed; --muted: #9db0a7; --accent: #ffd23f; --ink: #14201b;
+  --imposter: #ff6b5e; --crew: #5aa0ff; /* Wort auf der Karte, etwa gleich hell */
   --serif: Fraunces, Georgia, serif;
   --side: 20px;
   --grip: 64px;
@@ -106,7 +107,8 @@ footer { padding: 12px var(--side) max(16px, env(safe-area-inset-bottom)); displ
 .card.open .base { visibility: hidden; }
 .secret-inner { min-width: 0; text-align: center; }
 .secret p:not(.big) { font-size: 16px; color: var(--muted); }
-.secret .big { margin: 4px 0 6px; overflow-wrap: normal; }
+.secret .big { margin: 4px 0 6px; overflow-wrap: normal; color: var(--crew); }
+.secret.imposter .big { color: var(--imposter); }
 .base { position: absolute; top: var(--field); left: 0; right: 0; height: var(--field); display: grid; place-items: center; padding: 0 40px; text-align: center; color: var(--muted); }
 .slider { position: absolute; inset: 0; will-change: transform; border-radius: 22px; overflow: hidden; }
 .slider::before, .slider::after { content: ""; position: absolute; top: 0; bottom: 0; width: 10px; background: var(--accent); }
