@@ -1,5 +1,5 @@
 // Offline-Ablage. VERSION bei jeder Veröffentlichung erhöhen, sonst bekommt niemand die Änderung.
-const VERSION = 3;
+const VERSION = 5;
 const CACHE = `imposter-v${VERSION}`;
 const WORDS = [
   "essen", "tiere", "natur", "berufe", "haushalt", "kleidung", "sport", "freizeit", "musik", "filme", "spiele",

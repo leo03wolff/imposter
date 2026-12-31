@@ -2,6 +2,10 @@
 
 Statische Web-App ohne Build und ohne Abhängigkeiten, ausgeliefert über GitHub Pages aus `main` im Unterordner `/imposter/`. Alle Pfade bleiben relativ. Texte: Deutsch, per Du, kurz.
 
+## Wörter: jeder muss sie kennen
+
+Eine gemischte Runde (15 bis 65 Jahre, keine Fachleute) muss das Wort sofort kennen und spontan etwas dazu sagen können. Vorgabe des Nutzers, Beispiel: nicht „Vibrationsalarm“, sondern „Erdbeben“. Raus fallen Fachwörter, Nischentitel, wenig bekannte Orte und Personen, Veraltetes und lange, sperrige Begriffe. Mehrdeutige Wörter („Bank“, „Krebs“) sind ausdrücklich erlaubt.
+
 ## Hilfswörter: der Maßstab
 
 Sie entscheiden, ob das Spiel Spaß macht. **Wer Kategorie und Hilfswort kennt, soll mindestens fünf andere Begriffe der Kategorie für genauso plausibel halten.** Die Kategorie zählt mit, weil alle sie kennen, wenn nur eine aktiv ist.
