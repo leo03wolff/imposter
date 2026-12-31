@@ -12,6 +12,7 @@ let players = load("players", []);
 let settings = { imposters: 1, off: [], ...load("settings", {}) }; // off: abgewählte Kategorien, neue sind so automatisch an
 let history = { ...L.emptyHistory(), ...load("history", {}) };
 let round = L.restoreRound(load("round", null));
+let lastStarter = load("starter", null); // Name, gilt erst, wenn „Es beginnt“ zu sehen war
 let seen = false; // hat die aktuelle Person ihr Wort schon aufgedeckt?
 
 const activeNames = () => players.filter((p) => p.active).map((p) => p.name);
@@ -166,12 +167,13 @@ $("reset-history").addEventListener("click", async () => {
 function setRound(next) {
   round = next;
   save("round", round);
+  if (round?.phase === "play") save("starter", (lastStarter = round.names[round.starter]));
   renderRound();
 }
 
 function startRound(names) {
   const created = L.createRound({
-    names, imposterCount: settings.imposters, pool: activeCategories().flatMap((c) => c.pairs), history,
+    names, imposterCount: settings.imposters, pool: activeCategories().flatMap((c) => c.pairs), history, lastStarter,
   });
   history = created.history;
   save("history", history);

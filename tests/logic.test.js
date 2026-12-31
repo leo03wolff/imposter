@@ -52,6 +52,26 @@ test("Rollenzahl stimmt, Rollen und Startspieler sind gleichverteilt und unabhä
   assert.ok(Math.abs(starterIsImposter / N - 0.4) < 0.03);
 });
 
+test("Niemand fängt zweimal hintereinander an, die Imposter bleiben davon unberührt", () => {
+  const N = 20000;
+  const starter = Array(5).fill(0);
+  const role = Array(5).fill(0);
+  let lastStarter = null, samePair = 0, before = "";
+  for (let i = 0; i < N; i++) {
+    const { round } = start({ lastStarter });
+    assert.notEqual(round.names[round.starter], lastStarter);
+    lastStarter = round.names[round.starter];
+    starter[round.starter]++;
+    round.imposters.forEach((p) => role[p]++);
+    if (String(round.imposters) === before) samePair++;
+    before = String(round.imposters);
+  }
+  assertEven(starter, N);
+  assertEven(role, N * 2);
+  assert.ok(Math.abs(samePair / N - 0.1) < 0.02);
+  assert.equal(L.pickStarter(["A"], "A"), 0);
+});
+
 test("Zu viele gewünschte Imposter werden begrenzt", () => {
   assert.equal(start({ names: names(4), imposterCount: 3 }).round.imposters.length, 1);
 });

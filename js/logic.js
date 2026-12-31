@@ -84,7 +84,15 @@ export function pickWord(pool, history, rnd = randomInt) {
 
 export const PHASES = ["reveal", "play", "unmask", "word"];
 
-export function createRound({ names, imposterCount, pool, history }, rnd = randomInt) {
+// Wer zuletzt angefangen hat, setzt einmal aus. Alle anderen haben dieselbe Chance.
+export function pickStarter(names, lastStarter, rnd = randomInt) {
+  const all = names.map((_, i) => i);
+  const others = all.filter((i) => names[i] !== lastStarter);
+  const from = others.length ? others : all;
+  return from[rnd(from.length)];
+}
+
+export function createRound({ names, imposterCount, pool, history, lastStarter = null }, rnd = randomInt) {
   const { pick, history: nextHistory } = pickWord(pool, history, rnd);
   const round = {
     phase: "reveal",
@@ -92,7 +100,7 @@ export function createRound({ names, imposterCount, pool, history }, rnd = rando
     imposters: pickImposters(names.length, clampImposters(imposterCount, names.length), rnd),
     word: pick.word,
     hint: pick.hint,
-    starter: rnd(names.length),
+    starter: pickStarter(names, lastStarter, rnd),
     current: 0,
   };
   return { round, history: nextHistory };
